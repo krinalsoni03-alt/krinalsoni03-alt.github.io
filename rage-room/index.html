@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rage Room</title>
+<meta name="description" content="A one-page website for Rage Room, a fictional rage room where you smash plates, bottles, old TVs and printers with a sledgehammer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141010);--ink:light-dark(#1b1515,#f6efe9);--red:#e8241a;--redd:light-dark(#b8160e,#8f150f);--soft:light-dark(#fbe9e6,#241615);--line:light-dark(#e8cfcb,#3a2422);--blue:#1f44ff;--card:light-dark(#fff,#1d1514);--mut:light-dark(#5e4f4d,#c7b6b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:12px}
+h3{font-size:24px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:#1b1515;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+nav .logo{font-family:Anton,Impact,sans-serif;font-size:24px;text-decoration:none;margin-right:auto;letter-spacing:.02em}
+nav .logo span{color:var(--red)}
+nav a:not(.logo){text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px}
+nav a:not(.logo):hover{color:#ff8a82}
+.hero{background:var(--red);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.hero h1{font-size:clamp(64px,13vw,168px);line-height:.9}
+.hero p{font-size:clamp(17px,1.6vw,20px);margin:14px 0 0;max-width:44ch;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:800 16px Archivo,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:transparent;color:inherit}
+.btn.main{background:#fff;color:#1b1515;border-color:#fff}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,.scene:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.scene{display:block;width:100%;height:clamp(260px,38vw,460px);margin-top:24px;cursor:pointer;border:0;padding:0;background:none}
+.scene svg{width:100%;height:100%;display:block}
+.hint{font-size:14px;opacity:.85;text-align:right;padding:6px 0 10px}
+.stripe{height:18px;background:repeating-linear-gradient(-45deg,#1b1515 0 16px,#ffd400 16px 32px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.item{background:var(--soft);border-radius:10px;padding:18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:start}
+.item svg{grid-row:span 2;width:56px;height:56px}
+.item b{font-size:18px}
+.item span{font-size:15px;color:var(--mut)}
+.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch}
+.plan{border:3px solid var(--ink);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--card);position:relative}
+.plan.hot{border-color:var(--red);box-shadow:8px 8px 0 var(--red)}
+.tag{position:absolute;top:-14px;left:20px;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:4px}
+.price{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;white-space:nowrap}
+.price small{font:600 16px Archivo,sans-serif;color:var(--mut)}
+.plan ul{margin:0 0 8px;padding-left:20px;flex:1}
+.plan li{margin-bottom:4px}
+.plan .btn{border-color:var(--ink);align-self:start}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.book{background:var(--soft)}
+.bk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);padding:24px;border-radius:12px;border:1px solid var(--line)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Archivo,sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.err{color:var(--redd);font-size:14px;grid-column:1/-1;min-height:0;margin:0}
+.err:empty{display:none}
+.sum{background:#1b1515;color:#fff;border-radius:12px;padding:24px;position:sticky;top:84px}
+.sum h3{margin-bottom:12px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 16px}
+.sum dt{opacity:.75}.sum dd{margin:0;text-align:right;font-weight:600}
+.total{font-family:Anton,Impact,sans-serif;font-size:48px;white-space:nowrap;border-top:2px dashed #ffffff55;padding-top:12px}
+.ok{background:#fff;color:#1b1515;border-radius:8px;padding:16px;margin-top:16px}
+.ok b{color:var(--red)}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.gear{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gear div{border:2px solid var(--line);border-radius:10px;padding:14px;font-weight:600}
+.gear div small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+ol.rules{margin:0;padding-left:22px}
+ol.rules li{margin-bottom:10px}
+.contact{background:#1b1515;color:#fff}
+.cgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.cgrid h3{color:#ff6a60;margin-bottom:8px}
+.cgrid p{color:#f1e6e4}
+footer{background:#1b1515;color:#bfb1ae;font-size:14px;padding:18px max(5vw,16px);border-top:1px solid #3a2a28}
+.shard{transform-box:fill-box;transform-origin:center}
+@media(max-width:900px){.bk,.safe{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:600px){.hero .top{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr);padding:18px}.gear{grid-template-columns:minmax(0,1fr)}nav a:not(.logo){font-size:14px}.hint{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top">RAGE <span>ROOM</span></a>
+  <a href="#smash">Smash</a><a href="#prices">Prices</a><a href="#book">Book</a><a href="#safety">Safety</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Rage Room</h1>
+        <p>Bad week? Grab a sledgehammer and break plates, bottles and old TVs in a room built to be wrecked.</p>
+      </div>
+      <div class="btns"><a class="btn main" href="#book">Book a smash</a><a class="btn" href="#prices">See prices</a></div>
+    </div>
+    <button class="scene" id="scene" type="button" aria-label="Smash the TV again">
+      <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c98b4a"/><stop offset="1" stop-color="#9a6131"/></linearGradient>
+          <linearGradient id="scr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5ad1ff"/><stop offset="1" stop-color="#1f44ff"/></linearGradient>
+          <linearGradient id="mt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b9099"/><stop offset="1" stop-color="#3b3f46"/></linearGradient>
+        </defs>
+        <ellipse cx="450" cy="412" rx="420" ry="16" fill="#b8160e"/>
+        <g id="plates"></g>
+        <!-- crate -->
+        <rect x="330" y="280" width="240" height="132" fill="url(#wd)"/>
+        <rect x="330" y="280" width="240" height="10" fill="#e0a868"/>
+        <g fill="#7a4a22"><rect x="330" y="322" width="240" height="6"/><rect x="330" y="366" width="240" height="6"/><rect x="342" y="290" width="8" height="122"/><rect x="550" y="290" width="8" height="122"/></g>
+        <text x="450" y="352" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="26" fill="#5a3315" opacity=".8">FRAGILE (NOT FOR LONG)</text>
+        <!-- tv -->
+        <g id="tv">
+          <rect x="368" y="150" width="164" height="130" rx="14" fill="#2b2424"/>
+          <rect x="368" y="150" width="164" height="8" rx="4" fill="#4a4040"/>
+          <rect x="384" y="166" width="104" height="96" rx="10" fill="url(#scr)"/>
+          <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" id="crack" opacity="0"><path d="M440 200l-22-20M440 200l30-14M440 200l-8 34M440 200l-34 16M440 200l26 30"/></g>
+          <circle cx="508" cy="186" r="7" fill="#e8241a"/><circle cx="508" cy="208" r="7" fill="#ffd400"/>
+          <rect x="498" y="232" width="20" height="4" fill="#6b5f5f"/><rect x="498" y="242" width="20" height="4" fill="#6b5f5f"/>
+          <path d="M420 150l-26-44M480 150l30-48" stroke="#2b2424" stroke-width="4"/>
+        </g>
+        <!-- hammer -->
+        <g id="ham" style="transform-origin:720px 360px">
+          <rect x="560" y="100" width="20" height="270" rx="8" fill="#e3c08a" transform="rotate(-48 570 235)"/>
+          <g transform="rotate(-48 570 235)"><rect x="520" y="60" width="104" height="60" rx="8" fill="url(#mt)"/><rect x="520" y="60" width="104" height="10" rx="5" fill="#c3c8cf"/></g>
+        </g>
+        <g id="bits"></g>
+        <g font-family="Anton,Impact,sans-serif" fill="#fff"><text x="120" y="150" font-size="64" id="pow" opacity="0" transform="rotate(-10 120 150)">CRASH!</text></g>
+      </svg>
+    </button>
+    <div class="hint">Tap the picture to smash it again.</div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<section class="band" id="smash">
+  <div class="wrap">
+    <h2>What you can smash</h2>
+    <p class="lead">Every room comes stocked. Pick your weapon: sledgehammer, baseball bat, crowbar or golf club.</p>
+    <div class="grid" id="items"></div>
+  </div>
+</section>
+
+<section class="band" id="prices" style="padding-top:0">
+  <div class="wrap">
+    <h2>Packages</h2>
+    <p class="lead">Prices are per person. All gear and clean-up included.</p>
+    <div class="plans" id="plans"></div>
+    <p class="note">Sample prices for this demo site. Under-18s need a parent with them; minimum age is 14.</p>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="wrap">
+    <h2>Book your smash</h2>
+    <p class="lead">Pick a package, a day, a time and who is coming. Up to 6 people per room, and teens need at least 1 adult with them.</p>
+    <div class="bk">
+      <form id="f" novalidate>
+        <label class="full">Package
+          <select id="pk"></select></label>
+        <label>Date<input type="date" id="dt" required></label>
+        <label>Time
+          <select id="tm"><option>12:00</option><option>13:30</option><option>15:00</option><option>16:30</option><option selected>18:00</option><option>19:30</option><option>21:00</option></select></label>
+        <label>Adults (18+)<input type="number" id="ppl" min="1" max="6" value="2" inputmode="numeric"></label>
+        <label>Teens (14 to 17)<input type="number" id="teen" min="0" max="5" value="0" inputmode="numeric"></label>
+        <label class="full">Extra box of plates (+$10)
+          <select id="ex"><option value="0">No thanks</option><option value="1">Yes, 1 box</option><option value="2">Yes, 2 boxes</option></select></label>
+        <label class="full">Your name<input id="nm" autocomplete="name" required></label>
+        <label class="full">Email<input type="email" id="em" autocomplete="email" required></label>
+        <label class="full">Anything we should know? (optional)<textarea id="msg" placeholder="Birthday, break-up, bad boss..."></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <div class="full" style="grid-column:1/-1"><button class="btn blue" type="submit">Confirm booking</button></div>
+      </form>
+      <aside class="sum" aria-live="polite">
+        <h3>Your booking</h3>
+        <dl id="sl"></dl>
+        <div class="total" id="tot">$0</div>
+        <div id="done"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="safety">
+  <div class="wrap">
+    <h2>Smash safely</h2>
+    <p class="lead">We hand you everything you need before you go in. A staff member watches every room through the window.</p>
+    <div class="safe">
+      <div class="gear">
+        <div>Full face shield<small>Clear visor over safety glasses</small></div>
+        <div>Coveralls<small>Thick, full-length, one size up</small></div>
+        <div>Heavy gloves<small>Cut-resistant leather</small></div>
+        <div>Closed boots<small>Lend-a-pair if you came in sandals</small></div>
+      </div>
+      <ol class="rules">
+        <li>Keep all gear on until you leave the room, even when you're done.</li>
+        <li>One person swings at a time. Everyone else waits behind the yellow line.</li>
+        <li>Only smash what we give you. No throwing things at walls or windows.</li>
+        <li>No alcohol before or during your session.</li>
+        <li>Shout "STOP" any time and staff will come straight in.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Come break stuff</h2>
+    <div class="cgrid">
+      <div><h3>Find us</h3><p>Unit 7, Old Mill Yard<br>Riverside, Springfield</p></div>
+      <div><h3>Opening hours</h3><p>Wed to Fri: 12:00 to 22:00<br>Sat and Sun: 10:00 to 22:00<br>Mon and Tue: closed</p></div>
+      <div><h3>Get in touch</h3><p>Phone: (555) 014-2290<br>Email: hello@rageroom.example</p></div>
+    </div>
+    <p class="note" style="color:#bfb1ae">Rage Room is a made-up business. The address, phone and email are samples.</p>
+    <div class="btns" style="margin-top:16px"><a class="btn main" href="#book">Book a smash</a></div>
+  </div>
+</section>
+<footer>© 2026 Rage Room. Break things, not people.</footer>
+
+<script>
+{
+const items=[
+  ['Plates and mugs','Stacks of dinnerware. The classic.','plate'],
+  ['Glass bottles','Wine and beer bottles, crate by crate.','bottle'],
+  ['Old TVs','Chunky tube TVs with nice loud screens.','tv'],
+  ['Printers','Finally get revenge on paper jams.','printer'],
+  ['Keyboards','Keys fly everywhere. Very satisfying.','keys'],
+  ['Vases and pots','Ceramics from charity shops.','vase']
+];
+const ico={
+  plate:'<circle cx="28" cy="28" r="24" fill="#fff" stroke="#1b1515" stroke-width="3"/><circle cx="28" cy="28" r="14" fill="none" stroke="#1f44ff" stroke-width="3"/><path d="M28 4l-4 16 8 6-6 14" stroke="#e8241a" stroke-width="3" fill="none"/>',
+  bottle:'<path d="M23 4h10v12l6 8v28H17V24l6-8z" fill="#2f9e6b" stroke="#1b1515" stroke-width="3"/><rect x="21" y="30" width="14" height="12" fill="#fff"/>',
+  tv:'<rect x="5" y="14" width="46" height="36" rx="6" fill="#2b2424"/><rect x="10" y="19" width="28" height="26" rx="4" fill="#1f44ff"/><path d="M20 14l-8-10M36 14l8-10" stroke="#1b1515" stroke-width="3"/><circle cx="44" cy="26" r="3" fill="#e8241a"/>',
+  printer:'<rect x="6" y="20" width="44" height="22" rx="4" fill="#9aa0a8" stroke="#1b1515" stroke-width="3"/><rect x="14" y="6" width="28" height="14" fill="#fff" stroke="#1b1515" stroke-width="3"/><rect x="14" y="36" width="28" height="16" fill="#fff" stroke="#1b1515" stroke-width="3"/><circle cx="42" cy="28" r="3" fill="#e8241a"/>',
+  keys:'<rect x="3" y="16" width="50" height="26" rx="4" fill="#2b2424"/><g fill="#fff"><rect x="8" y="21" width="6" height="6"/><rect x="17" y="21" width="6" height="6"/><rect x="26" y="21" width="6" height="6"/><rect x="35" y="21" width="6" height="6"/><rect x="44" y="21" width="5" height="6"/><rect x="12" y="31" width="32" height="6"/></g>',
+  vase:'<path d="M20 6h16v6c10 6 12 18 8 30-2 6-8 10-16 10s-14-4-16-10c-4-12-2-24 8-30z" fill="#e8241a" stroke="#1b1515" stroke-width="3"/><path d="M14 30h28" stroke="#ffd400" stroke-width="4"/>'
+};
+document.getElementById('items').innerHTML=items.map(([n,d,k])=>`<div class="item"><svg viewBox="0 0 56 56" aria-hidden="true">${ico[k]}</svg><b>${n}</b><span>${d}</span></div>`).join('');
+
+const plans=[
+  {id:'quick',name:'Quick Snap',price:25,time:'15 minutes',hot:false,list:['1 crate: 10 plates, 5 bottles','Pick 1 weapon','Safety gear included']},
+  {id:'full',name:'Full Meltdown',price:45,time:'30 minutes',hot:true,list:['2 crates of glass and plates','1 small electronic (printer or keyboard)','All weapons','Your own playlist on the speaker']},
+  {id:'total',name:'Total Wreck',price:75,time:'45 minutes',hot:false,list:['3 crates of glass and plates','1 old TV plus 1 printer','All weapons and playlist','Slow-motion video of your best swing']}
+];
+document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Most popular</span>':''}<h3>${p.name}</h3><div class="price">$${p.price} <small>/ person, ${p.time}</small></div><ul>${p.list.map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn" href="#book" data-pk="${p.id}">Choose ${p.name}</a></div>`).join('');
+
+const $=id=>document.getElementById(id);
+$('pk').innerHTML=plans.map(p=>`<option value="${p.id}"${p.hot?' selected':''}>${p.name}: $${p.price} per person, ${p.time}</option>`).join('');
+document.querySelectorAll('[data-pk]').forEach(a=>a.addEventListener('click',()=>{$('pk').value=a.dataset.pk;upd()}));
+
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const tmr=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+$('dt').min=iso(now);$('dt').value=iso(tmr);
+const nice=s=>{if(!s)return 'Pick a date';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function upd(){
+  const p=plans.find(x=>x.id===$('pk').value)||plans[1];
+  let a=Math.round(+$('ppl').value||0);a=Math.min(6,Math.max(0,a));
+  let t=Math.round(+$('teen').value||0);t=Math.min(5,Math.max(0,t));
+  const n=a+t;
+  const ex=+$('ex').value;
+  const total=p.price*n+ex*10;
+  $('sl').innerHTML=[['Package',p.name],['Date',nice($('dt').value)],['Time',$('tm').value],['Adults',`${a} × $${p.price}`],['Teens',t?`${t} × $${p.price}`:'None'],['Extra plates',ex?`${ex} box${ex>1?'es':''} × $10`:'None']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('tot').textContent='$'+total;
+  return {p,n,ex,total};
+}
+$('f').addEventListener('input',()=>{upd();$('done').innerHTML=''});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const errs=[];
+  if(!$('dt').value||$('dt').value<iso(now))errs.push('pick a date from today onwards');
+  const a=+$('ppl').value,t=+$('teen').value;
+  if(!(a>=1))errs.push('add at least 1 adult');
+  if(!(t>=0))errs.push('check the number of teens');
+  if(a+t>6)errs.push('keep it to 6 people per room');
+  if(!$('nm').value.trim())errs.push('add your name');
+  if(!/^\S+@\S+\.\S+$/.test($('em').value.trim()))errs.push('add a valid email');
+  if(errs.length){$('err').textContent='Almost there: please '+errs.join(', ')+'.';return}
+  $('err').textContent='';
+  const b=upd();
+  const ref='RR-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  $('done').innerHTML=`<div class="ok"><b>You're booked in!</b><br>Thanks, ${esc($('nm').value.trim())}. Your reference is <b>${ref}</b>. Arrive 10 minutes early for your safety briefing.<br><small>Demo only: no booking was sent and no email will arrive.</small></div>`;
+  smash();
+});
+
+/* hero smash */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const plates=[];for(let i=0;i<5;i++)plates.push(`<ellipse cx="${190+i*6}" cy="${400-i*12}" rx="60" ry="10" fill="#fff" stroke="#1b1515" stroke-width="3"/>`);
+plates.push('<rect x="680" y="330" width="22" height="70" rx="6" fill="#2f9e6b" stroke="#1b1515" stroke-width="3"/><rect x="686" y="306" width="10" height="28" fill="#2f9e6b" stroke="#1b1515" stroke-width="3"/>');
+plates.push('<rect x="720" y="344" width="22" height="56" rx="6" fill="#7a4a22" stroke="#1b1515" stroke-width="3"/><rect x="726" y="322" width="10" height="24" fill="#7a4a22" stroke="#1b1515" stroke-width="3"/>');
+$('plates').innerHTML=plates.join('');
+const cols=['#fff','#5ad1ff','#1f44ff','#ffd400','#fff','#2b2424'];
+const shards=[];
+for(let i=0;i<26;i++){const a=rnd()*Math.PI*2,d=120+rnd()*260,s=6+rnd()*16;
+  shards.push({dx:Math.cos(a)*d,dy:Math.sin(a)*d*.6-60,r:(rnd()-.5)*720,
+  el:`<polygon class="shard" points="0,${-s} ${s*.8},${s*.4} ${-s*.6},${s*.7}" fill="${cols[i%cols.length]}" stroke="#1b1515" stroke-width="1.5" transform="translate(440 200)"/>`})}
+$('bits').innerHTML=shards.map(s=>s.el).join('');
+const bits=[...$('bits').children];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pose(){bits.forEach((b,i)=>{const s=shards[i];b.setAttribute('transform',`translate(${440+s.dx*.55} ${200+s.dy*.55+40}) rotate(${s.r*.3})`)});$('crack').setAttribute('opacity',1);$('pow').setAttribute('opacity',1)}
+function smash(){
+  if(still||!$('ham').animate){pose();return}
+  $('crack').setAttribute('opacity',0);$('pow').setAttribute('opacity',0);
+  bits.forEach(b=>b.setAttribute('transform','translate(440 200) scale(0)'));
+  $('ham').animate([{transform:'rotate(-40deg)'},{transform:'rotate(-40deg)',offset:.3},{transform:'rotate(6deg)',offset:.55},{transform:'rotate(0deg)'}],{duration:700,easing:'ease-in'});
+  setTimeout(()=>{
+    $('crack').setAttribute('opacity',1);
+    $('pow').animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:250,fill:'forwards'});
+    bits.forEach((b,i)=>{const s=shards[i];b.setAttribute('transform','');
+      b.animate([{transform:'translate(440px,200px) rotate(0deg) scale(.4)'},{transform:`translate(${440+s.dx}px,${200+s.dy+120}px) rotate(${s.r}deg) scale(1)`}],{duration:900,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'})});
+  },400);
+}
+$('pow').style.transformOrigin='160px 130px';$('pow').style.transformBox='view-box';
+$('scene').addEventListener('click',smash);
+pose();upd();
+}
+</script>
+</body>
+</html>
